@@ -1,10 +1,14 @@
 # 🔗 SkillChain
 
-![SkillChain Hero Banner](file:///C:/Users/rushikesh/.gemini/antigravity/brain/4f65676b-e361-4c29-906c-84a9ae5c5fe6/skillchain_hero_banner_1769789184294.png)
-
 > **Decentralized, Verified, and Unstoppable Micro-Credentials.**
 
-SkillChain is a next-generation Web3 platform that transforms project-based achievements into soulbound tokens (SBTs). By bridging GitHub contributions with on-chain verification, we provide a trustless layer for skills-based hiring.
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)
+![Node.js](https://img.shields.io/badge/Node.js-20.0-green)
+![Express](https://img.shields.io/badge/Express-4.18-gray)
+![MongoDB](https://img.shields.io/badge/MongoDB-8.0-green)
+![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen)
+
+**SkillChain** is a next-generation Web3 platform that transforms project-based achievements into soulbound tokens (SBTs). By bridging GitHub contributions with on-chain verification, we provide a trustless layer for skills-based hiring.
 
 ---
 
@@ -14,33 +18,15 @@ The SkillChain ecosystem coordinates automated analysis, decentralized storage, 
 
 ```mermaid
 graph TD
-    subgraph "Phase 1: Validation"
-        Student[🎓 Student] -->|Submit Repo| API[🚀 Express API]
-        API -->|Analyze| GH[🛡 GitHub Engine]
-        GH -->|Score| API
-    end
-
-    subgraph "Phase 2: Decentralization"
-        API -->|Approve| IPFS[📦 IPFS/Pinata]
-        IPFS -->|Return CID| API
-        API -->|Mint SBT| Chain[⛓ Blockchain]
-    end
-
-    subgraph "Phase 3: Utility"
-        API -->|Search| Employer[💼 Employer]
-        Employer -->|Unlock| Profile[🔐 Candidate Profile]
-        API -->|Verify| Public[🔎 Public Verifier]
-    end
-
-    classDef student fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
-    classDef api fill:#f3e5f5,stroke:#4a148c,stroke-width:2px;
-    classDef storage fill:#fff3e0,stroke:#e65100,stroke-width:2px;
-    classDef utility fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px;
-
-    class Student student;
-    class API api;
-    class IPFS,Chain storage;
-    class Employer,Public utility;
+    A[Student] -->|Submit Repo| B(API Gateway)
+    B -->|Validate| C{Submission Engine}
+    C -->|Analyze| D[GitHub Verification Service]
+    D -->|Score Code| E[Scoring Algorithm]
+    E -->|Result| C
+    C -->|Store IPFS| F[IPFS Storage]
+    F -->|CID| G[Blockchain Simulation]
+    G -->|Mint SBT| H[Verifiable Credential]
+    I[Employer] -->|Search| H
 ```
 
 ---
@@ -60,12 +46,15 @@ Employers use advanced filters to find candidates with proven skills. Our "Unloc
 
 ## 🛠 Technology Stack
 
-![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
-![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
-![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
-![Ethereum](https://img.shields.io/badge/Ethereum-3C3C3D?style=for-the-badge&logo=Ethereum&logoColor=white)
-![IPFS](https://img.shields.io/badge/IPFS-65C2CB?style=for-the-badge&logo=ipfs&logoColor=white)
+| Component | Technology | Description |
+|-----------|------------|-------------|
+| **Runtime** | Node.js 20+ | High-performance Javascript runtime |
+| **Language** | TypeScript | Strict type safety and modern features |
+| **Framework** | Express.js | Robust REST API framework |
+| **Database** | MongoDB | Flexible document storage for complex data |
+| **Blockchain** | Simulation / EVM | Custom SHA256 simulation layer for hash verification |
+| **Storage** | IPFS (Web3.Storage) | Decentralized certification storage |
+| **Docs** | Swagger/OpenAPI | Interactive API documentation |
 
 ---
 
@@ -91,6 +80,8 @@ npm install
 npm run dev
 ```
 
+The API will be available at `http://localhost:3000` and the Frontend at `http://localhost:5173`.
+
 ---
 
 ## 📖 API Documentation
@@ -108,10 +99,21 @@ The platform features a fully documented REST API with Swagger UI integration.
 
 ---
 
+## 🚢 Deployment
+
+### Deploy to Render/Railway/Vercel
+
+1.  **Fork/Clone** this repository.
+2.  **Connect** your GitHub account to your hosting provider.
+3.  **Set Environment Variables** in the dashboard project settings.
+4.  **Backend Build Command**: `npm install && npm run build`
+5.  **Frontend Build Command**: `cd frontend && npm install && npm run build`
+
+---
+
 ## 🤝 Contributing & License
 
 SkillChain is built with ❤️ for the developer community. Distributed under the **MIT License**.
 
 > [!TIP]
 > Use the `/api/health` endpoint to monitor system status in real-time.
-
